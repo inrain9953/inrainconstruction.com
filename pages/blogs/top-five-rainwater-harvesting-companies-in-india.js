@@ -60,7 +60,7 @@ const Blog13 = () => {
         className="text-center md:mt-10 md:w-9/12 m-5 md:m-auto"
       >
         <h1 className="md:text-4xl text-xl font-semibold">
-          #1 in the top 5 Rainwater Harvesting Companies in India (2019–25)
+          #1 in the top 5 Rainwater Harvesting Companies in India
         </h1>
         <p className="md:text-[17px] text-[15px] pt-3 text-justify">
           Water scarcity is one of the most pressing challenges of our time, and

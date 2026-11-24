@@ -6,7 +6,7 @@ import ICPLCertification from '../ICPL/ICPLCertification'
 
 const LocationTarget = ({ location }) => {
   return (
-    <>
+    <main>
       {/* =========================
     COMPANY OVERVIEW
 ========================= */}
@@ -257,7 +257,7 @@ const LocationTarget = ({ location }) => {
 
       <ICPLProducts />
       <ICPLCertification />
-    </>
+    </main>
   )
 }
 

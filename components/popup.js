@@ -1,229 +1,102 @@
-import React from 'react'
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import CallIcon from '@mui/icons-material/Call'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
-import Image from 'next/image'
-import { useState, useRef } from 'react'
-import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward'
-import ChatMessage from '../components/ChatMessage'
-import { TypeAnimation } from 'react-type-animation'
 import { Call } from './Tracking/Call'
 import { Whatsapp } from './Tracking/Whatsapp'
+import ChatUI from './ChatBotUI'
+import useChat from './UseChat'
+
+const PHONE_URL = 'tel:+919910220794'
+const WHATSAPP_URL = 'https://wa.me/919910220794'
 
 const PopUp = () => {
-  const [openChatMenu, setOpenChatMenu] = useState(false)
-  function openChat () {
-    setOpenChatMenu(!openChatMenu)
-  }
+  const [isOpen, setIsOpen] = useState(false)
+  const chat = useChat('/api/ask')
 
-  const [messages, setMessages] = useState([])
-  const [input, setInput] = useState('')
-  const [isLoading, setIsLoading] = useState(false)
-  const messagesEndRef = useRef(null)
+  const toggleChat = () => setIsOpen(open => !open)
+  const closeChat = () => setIsOpen(false)
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }
+  // Close on Escape
+  useEffect(() => {
+    if (!isOpen) return
+    const onKeyDown = e => e.key === 'Escape' && setIsOpen(false)
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isOpen])
 
-  const handleSubmit = async e => {
-    e.preventDefault()
-    if (!input.trim() || isLoading) return
-
-    setIsLoading(true)
-    const userMessage = { text: input, isBot: false }
-    setMessages(prev => [...prev, userMessage])
-
-    try {
-      const response = await fetch('/api/ask', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: input })
-      })
-
-      const { answer, sources } = await response.json()
-      setMessages(prev => [
-        ...prev,
-        {
-          text: answer,
-          isBot: true,
-          sources
-        }
-      ])
-    } catch (error) {
-      console.error(error)
-      setMessages(prev => [
-        ...prev,
-        {
-          text: 'Sorry, I encountered an error!',
-          isBot: true
-        }
-      ])
+  // On mobile the panel is a bottom sheet, so stop the page scrolling behind it
+  useEffect(() => {
+    if (!isOpen || !window.matchMedia('(max-width: 767px)').matches) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
     }
+  }, [isOpen])
 
-    setInput('')
-    setIsLoading(false)
-  }
   return (
     <section>
-      <div>
-        <div className='fixed floating bottom-32 md:bottom-36 right-7 md:right-10 text-xl z-50 cursor-pointer'>
-          <p className='relative md:right-10 top-1 right-14 p-1 bg-sky-500 rounded-xl text-xs'>
+      {/* Chat toggle */}
+      <div className='fixed floating bottom-32 md:bottom-36 right-7 md:right-10 z-50 flex flex-col items-end gap-1'>
+        {!isOpen && (
+          <span className='rounded-xl bg-sky-500 px-2 py-1 text-xs'>
             Ask InRain
-          </p>
+          </span>
+        )}
+        <button
+          type='button'
+          onClick={toggleChat}
+          aria-label={isOpen ? 'Close chat' : 'Open chat'}
+          aria-expanded={isOpen}
+          aria-controls='inrain-chat'
+          className='rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2'
+        >
           <Image
-            onClick={openChat}
-            className='rounded-full border-2 border-black cursor-pointer'
-            src={'/ai-bot.webp'}
-            alt='img'
+            className='rounded-full border-2 border-black'
+            src='/ai-bot.webp'
+            alt=''
             height={60}
             width={60}
           />
-        </div>
-        <div className='fixed bottom-16 md:bottom-20 right-7 md:right-10 text-xl z-30'>
-          <a
-            onClick={Call}
-            href='tel:+919910220794'
-            className='bg-sky-500 p-5 rounded-full'
-          >
-            <CallIcon className='cursor-pointer' fontSize='medium' />
-          </a>
-        </div>
-        <div className='fixed bottom-16 md:bottom-20 left-7 md:left-10 text-xl z-30'>
-          <a
-            onClick={Whatsapp}
-            href='https://wa.me/919910220794'
-            target='_blank'
-            className='bg-green-500 p-5 rounded-full'
-          >
-            <WhatsAppIcon className='cursor-pointer' fontSize='medium' />
-          </a>
-        </div>
+        </button>
       </div>
 
-      {/* for Mobile screen */}
+      {/* Call */}
+      <a
+        onClick={Call}
+        href={PHONE_URL}
+        aria-label='Call us'
+        className='fixed bottom-16 md:bottom-20 right-7 md:right-10 z-30 flex h-16 w-16 items-center justify-center rounded-full bg-sky-500'
+      >
+        <CallIcon fontSize='medium' />
+      </a>
 
-      <div className='md:hidden'>
-        <div
-          className='chatbar-ul rounded-xl'
-          style={openChatMenu ? { bottom: '-1px' } : {}}
-        >
-          <div className=''>
-            <div className=''>
-              <div className='max-w-4xl mx-auto h-[75vh] flex flex-col'>
-                <div className='flex justify-center gap-3 items-center text-center'>
-                  <Image
-                    src={'/ai-bot.webp'}
-                    className='rounded-full'
-                    alt='img'
-                    height={50}
-                    width={50}
-                  />
-                  <span className=''>
-                    <TypeAnimation
-                      sequence={['Hi! Ask InRain', 3000]}
-                      repeat={Infinity}
-                    />
-                  </span>
-                </div>
-                <div className='flex-1 overflow-y-auto mb-4 mt-5'>
-                  {messages.map((message, i) => (
-                    <ChatMessage
-                      key={i}
-                      message={message}
-                      isBot={message.isBot}
-                    />
-                  ))}
-                  <div ref={messagesEndRef} />
-                </div>
-                {isLoading && (
-                  <div className='text-center text-gray-500 mt-2'>
-                    Thinking...
-                  </div>
-                )}
+      {/* WhatsApp */}
+      <a
+        onClick={Whatsapp}
+        href={WHATSAPP_URL}
+        target='_blank'
+        rel='noopener noreferrer'
+        aria-label='Chat on WhatsApp'
+        className='fixed bottom-16 md:bottom-20 left-7 md:left-10 z-30 flex h-16 w-16 items-center justify-center rounded-full bg-green-500'
+      >
+        <WhatsAppIcon fontSize='medium' />
+      </a>
 
-                <form onSubmit={handleSubmit} className='relative m-5'>
-                  <input
-                    type='text'
-                    value={input}
-                    onChange={e => setInput(e.target.value)}
-                    placeholder='Ask me anything about InRain...'
-                    className='w-full p-4 pr-12 text-sm text-green-500 font-semibold rounded-lg border border-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500'
-                    disabled={isLoading}
-                  />
-                  <button
-                    type='submit'
-                    disabled={isLoading}
-                    className='absolute right-2 top-2 p-2 text-blue-500 hover:bg-blue-50 rounded-full'
-                  >
-                    <ArrowUpwardIcon className='w-6 h-6' />
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* for Desktop screen */}
-      <div className='hidden md:flex justify-end'>
-        <div
-          className='chatbar-ul-desktop mr-16 rounded-xl'
-          style={openChatMenu ? { bottom: '50px' } : {}}
-        >
-          <div className='bottom-14'>
-            <div className=''>
-              <div className='max-w-4xl mx-auto h-[60vh] flex flex-col'>
-                <div className='flex justify-center gap-3 items-center text-center'>
-                  <Image
-                    src={'/ai-bot.webp'}
-                    className='rounded-full'
-                    alt='img'
-                    height={40}
-                    width={40}
-                  />
-                  <span className='text-sm'>
-                    <TypeAnimation
-                      sequence={['Hi! Ask InRain', 3000]}
-                      repeat={Infinity}
-                    />
-                  </span>
-                </div>
-                <div className='flex-1 overflow-y-auto mb-2 mt-2'>
-                  {messages.map((message, i) => (
-                    <ChatMessage
-                      key={i}
-                      message={message}
-                      isBot={message.isBot}
-                    />
-                  ))}
-                  <div ref={messagesEndRef} />
-                </div>
-                {isLoading && (
-                  <div className='text-center text-gray-500 mt-2'>
-                    Thinking...
-                  </div>
-                )}
-
-                <form onSubmit={handleSubmit} className='relative m-3'>
-                  <input
-                    type='text'
-                    value={input}
-                    onChange={e => setInput(e.target.value)}
-                    placeholder='Ask me anything about InRain...'
-                    className='w-full p-4 pr-12 text-sm text-green-600 rounded-lg border border-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500'
-                    disabled={isLoading}
-                  />
-                  <button
-                    type='submit'
-                    disabled={isLoading}
-                    className='absolute right-2 top-2 p-2 text-blue-500 hover:bg-blue-50 rounded-full'
-                  >
-                    <ArrowUpwardIcon className='w-6 h-6' />
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* Chat panel: bottom sheet on mobile, floating card on desktop */}
+      <div
+        id='inrain-chat'
+        role='dialog'
+        aria-label='Chat with InRain'
+        aria-hidden={!isOpen}
+        className={`fixed inset-x-0 bottom-0 z-[60] h-[85dvh] overflow-hidden rounded-t-2xl border border-gray-200 bg-white shadow-2xl transition-[opacity,transform,visibility] duration-200 motion-reduce:transition-none md:inset-x-auto md:bottom-20 md:right-28 md:h-[min(640px,calc(100dvh-7rem))] md:w-[400px] md:rounded-2xl ${
+          isOpen
+            ? 'visible translate-y-0 opacity-100'
+            : 'invisible translate-y-4 opacity-0'
+        }`}
+      >
+        <ChatUI {...chat} isOpen={isOpen} onClose={closeChat} />
       </div>
     </section>
   )

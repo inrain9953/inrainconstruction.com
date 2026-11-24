@@ -94,7 +94,7 @@ export default async function handler(req, res) {
     
     Put this context in every query response:- "Thank you for your interest in InRain Construction Pvt. Ltd. Please contact sales@inrainwaterharvesting.com or +91-9910220794 for further details."
           
-          Only reply to: "${question}" based on the context. Do not act like external data is being provided.
+          Only reply to: "${question}" based on the context. If the answer is not in the context, reply with "We don't have similar information for your query".
         `;
 
     const llm = new ChatGroq({
