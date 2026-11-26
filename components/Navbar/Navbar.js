@@ -289,189 +289,110 @@ export const Navbar = () => {
 
       <div className='fixed hidden z-20 onHover left-1/2 -translate-x-1/2'>
         <ul className='bg-white flex flex-col gap-2 shadow-2xl rounded-xl p-5 max-h-[400px] overflow-y-auto'>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/vendor'
-          >
+          <Link href='/rainwater-harvesting-calculation'>
             <li className='text-red-600 animate-pulse hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
-              Looking for Vendors
+              Rainwater Harvesting Calculation
               <sup className='bg-amber-100 p-1 rounded-full'>New</sup>
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/rainwater-harvesting-system-for-warehouse'
-          >
+          <Link href='/vendor'>
+            <li className='hover:text-green-500'>
+              <ArrowRightAltIcon size='small' />
+              Looking for Vendors
+            </li>
+          </Link>
+          <Link href='/rainwater-harvesting-system-for-warehouse'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Rainwater Harvesting System For Warehouses
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/co-polymer-based-rainwater-harvesting-system'
-          >
+          <Link href='/co-polymer-based-rainwater-harvesting-system'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Co-Polymer based Rainwater Harvesting System
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/modular-rainwater-harvesting'
-          >
+          <Link href='/modular-rainwater-harvesting'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Modular Rainwater Harvesting System
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/rainwater-harvesting-tank'
-          >
+          <Link href='/rainwater-harvesting-tank'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Rainwater Harvesting Tank
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/roof-top-rainwater-harvesting-system-RRWHS-InRain'
-          >
+          <Link href='/roof-top-rainwater-harvesting-system-RRWHS-InRain'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Rooftop Rainwater Harvesting System
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/ground-water-recharge-system-for-industries'
-          >
+          <Link href='/ground-water-recharge-system-for-industries'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Ground Water Recharge System For Industries
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/rainwater-harvesting-vendors-in-delhi-gurgaon'
-          >
+          <Link href='/rainwater-harvesting-vendors-in-delhi-gurgaon'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Rainwater Harvesting Vendors in Delhi-Gurgaon
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/box-type-rainwater-harvesting'
-          >
+          <Link href='/box-type-rainwater-harvesting'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Box Type Rainwater Harvesting System
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/storm-water-recharge-and-management'
-          >
+          <Link href='/storm-water-recharge-and-management'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Storm Water Recharge and Management
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/bioswale-for-rainwater-drain'
-          >
+          <Link href='/bioswale-for-rainwater-drain'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Bioswale for Rainwater Drain
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/rainwater-harvesting-system'
-          >
+          <Link href='/rainwater-harvesting-system'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Rainwater Harvesting System
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/rainwater-harvesting-installation-company'
-          >
+          <Link href='/rainwater-harvesting-installation-company'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Rainwater Harvesting Installation Company
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/rainwater-harvesting-manufacturers'
-          >
+          <Link href='/rainwater-harvesting-manufacturers'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Rainwater Harvesting Manufacturers
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/rainwater-harvesting-pit'
-          >
+          <Link href='/rainwater-harvesting-pit'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Rainwater Harvesting Pit
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/rainwater-harvesting-recharge-pit'
-          >
+          <Link href='/rainwater-harvesting-recharge-pit'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Rainwater Harvesting Recharge Pit
             </li>
           </Link>
-          <Link
-            onClick={() => {
-              document.querySelector('.onHover').classList.toggle('showService')
-            }}
-            href='/water-harvesting-system'
-          >
+          <Link href='/water-harvesting-system'>
             <li className='hover:text-green-500'>
               <ArrowRightAltIcon size='small' />
               Water Harvesting System
@@ -632,10 +553,16 @@ export const Navbar = () => {
             <div className='relative text-left hidden z-20 onHoverMobile'>
               <ul className='flex flex-col gap-2 rounded-lg p-5 mobileNavbarServices font-normal bg-sky-500'>
                 <li className='text-red-600 animate-pulse'>
+                  <Link href='/rainwater-harvesting-calculation'>
+                    <ArrowRightAltIcon size='small' />
+                    Rainwater Harvesting Calculation
+                    <sup className='p-1 rounded-full bg-sky-300'>New</sup>
+                  </Link>
+                </li>
+                <li className='hover:text-green-500'>
                   <Link href='/vendor'>
                     <ArrowRightAltIcon size='small' />
                     Looking for Vendors
-                    <sup className='p-1 rounded-full bg-sky-300'>New</sup>
                   </Link>
                 </li>
                 <li className='hover:text-green-500'>

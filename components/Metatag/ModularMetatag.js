@@ -20,9 +20,9 @@ const ModularMetatag = ({ loc, slug }) => {
         name='keywords'
         content={`Modular Rainwater Harvesting System in ${loc}, Modular Rainwater Harvesting System Service Provider in ${loc}, Rooftop Rainwater Harvesting System in ${loc}, Rain Water Harvesting System Manufacturers In ${loc}, Rain Water Harvesting System Suppliers In ${loc}, Rain Water Harvesting System Exporters, Best Rain Water Harvesting System In ${loc}`}
       />
-      <meta
-        name='canonical'
-        content={`https://www.inrainconstruction.com/modular-rainwater-harvesting-system-in-${slug}`}
+      <link
+        rel='canonical'
+        href={`https://www.inrainconstruction.com/modular-rainwater-harvesting-system-in-${slug}`}
       />
       <meta
         property='og:title'

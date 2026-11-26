@@ -41,7 +41,7 @@ const ICPL = () => {
         <meta property='og:locale' content='en_US' />
         <meta name='description' content={desc} />
         <meta name='keywords' content={keyword} />
-        <meta name='canonical' content={canonical} />
+        <link rel='canonical' href={canonical} />
         <meta property='og:title' content={ogTitle} />
         <meta property='og:description' content={ogDescription} />
         <meta property='og:url' content={ogUrl} />
