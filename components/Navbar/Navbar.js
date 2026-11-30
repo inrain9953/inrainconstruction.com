@@ -398,6 +398,12 @@ export const Navbar = () => {
               Water Harvesting System
             </li>
           </Link>
+          <Link href='/rainwater-harvesting-for-ai-data-centers'>
+            <li className='hover:text-green-500'>
+              <ArrowRightAltIcon size='small' />
+              Rainwater Harvesting for AI Data Center
+            </li>
+          </Link>
         </ul>
       </div>
 
@@ -659,6 +665,12 @@ export const Navbar = () => {
                   <Link href='/water-harvesting-system'>
                     <ArrowRightAltIcon size='small' />
                     Water Harvesting System
+                  </Link>
+                </li>
+                <li className='hover:text-green-500'>
+                  <Link href='/rainwater-harvesting-for-ai-data-centers'>
+                    <ArrowRightAltIcon size='small' />
+                    Rainwater Harvesting for AI Data Center
                   </Link>
                 </li>
               </ul>

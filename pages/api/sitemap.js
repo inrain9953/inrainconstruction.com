@@ -1,6 +1,3 @@
-import { data } from 'autoprefixer'
-import { url } from 'inspector'
-
 const { SitemapStream, streamToPromise } = require('sitemap')
 const { Readable } = require('stream')
 
@@ -18,6 +15,11 @@ export default async (req, res) => {
     { url: '/vendor/', changefreq: 'daily', priority: 0.8 },
     {
       url: '/rainwater-harvesting-calculation',
+      changefreq: 'daily',
+      priority: 0.8
+    },
+    {
+      url: '/rainwater-harvesting-for-ai-data-centers',
       changefreq: 'daily',
       priority: 0.8
     },
