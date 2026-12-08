@@ -2,6 +2,7 @@ import { Footer } from '@/components/Footer/Footer'
 import { Navbar } from '@/components/Navbar/Navbar'
 import PopUp from '@/components/popup'
 import Head from 'next/head'
+import Image from 'next/image'
 
 export default function RainwaterHarvestingDataCenters () {
   const title = 'Rainwater Harvesting for AI Data Centers | InRain®'
@@ -162,9 +163,22 @@ export default function RainwaterHarvestingDataCenters () {
             {/* Article */}
             <main className='min-w-0'>
               {/* Opening */}
+
+              <section className='rounded-3xl border border-slate-200 bg-white p-6 shadow-sm'>
+                <div>
+                  <Image
+                    src='/ai-data-center.png'
+                    alt='Rainwater Harvesting for AI Data Centers'
+                    width={1200}
+                    height={600}
+                    className='rounded-2xl object-cover'
+                  />
+                </div>
+              </section>
+
               <section
                 id='thirst'
-                className='rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10'
+                className='mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10'
               >
                 <h2 className='text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl'>
                   The Thirst Behind the Cloud
