@@ -164,7 +164,7 @@ export default function RainwaterHarvestingDataCenters () {
             <main className='min-w-0'>
               {/* Opening */}
 
-              <section className='rounded-3xl border border-slate-200 bg-white p-6 shadow-sm'>
+              <section className='rounded-3xl md:p-2 md:border shadow-sm'>
                 <div>
                   <Image
                     src='/ai-data-center.png'
