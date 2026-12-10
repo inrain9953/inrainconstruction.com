@@ -122,7 +122,7 @@ function NumberField ({ id, label, unit, field, min, max, step, errorText }) {
           onBlur={field.onBlur}
           aria-invalid={!field.valid}
           aria-describedby={field.valid ? undefined : `${id}-error`}
-          className='w-full bg-transparent text-2xl font-bold text-slate-900 outline-none'
+          className='w-full bg-transparent md:text-2xl text-xl font-bold text-slate-900 outline-none'
         />
 
         <span className='ml-3 flex-none rounded-lg bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-500'>
@@ -140,7 +140,7 @@ function NumberField ({ id, label, unit, field, min, max, step, errorText }) {
 }
 
 function RainMeter ({ lit }) {
-  const heights = [100, 72, 88, 60]
+  const heights = [90, 72, 88, 60]
 
   return (
     <div
@@ -193,13 +193,13 @@ export default function RainwaterEstimator () {
       className='mx-auto w-full max-w-6xl mb-6'
     >
       {/* Main Dashboard */}
-      <div className='overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl shadow-slate-200/60'>
+      <div className='overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60'>
         <div className='grid lg:grid-cols-[1.05fr_0.95fr]'>
           {/* ======================================================
               LEFT — RESULT PANEL
           ====================================================== */}
 
-          <div className='relative overflow-hidden bg-slate-950 px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12'>
+          <div className='relative overflow-hidden bg-slate-950 px-5 py-6 sm:px-10 sm:py-10'>
             {/* Decorative background */}
             <div className='pointer-events-none absolute -right-32 -top-32 h-72 w-72 rounded-full bg-sky-500/20 blur-3xl' />
 
@@ -215,31 +215,21 @@ export default function RainwaterEstimator () {
 
                   <p
                     id='rwh-title'
-                    className='mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl'
+                    className='mt-2 text-2xl font-bold tracking-tight text-white/70 sm:text-3xl'
                   >
                     What your roof could collect
                   </p>
                 </div>
-
-                <span
-                  className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${
-                    isIndustrial
-                      ? 'border-indigo-400/30 bg-indigo-500/20 text-indigo-200'
-                      : 'border-sky-400/30 bg-sky-500/20 text-sky-200'
-                  }`}
-                >
-                  {isIndustrial ? 'Industrial roof' : 'Residential roof'}
-                </span>
               </div>
 
               {/* Main Result */}
               <div className='mt-5'>
                 <p aria-live='polite' className='flex items-end gap-3'>
-                  <span className='text-6xl font-bold leading-none tracking-tight text-white'>
+                  <span className='md:text-6xl text-5xl font-bold leading-none tracking-tight text-white'>
                     {litresText}
                   </span>
 
-                  <span className='mb-1 text-sm font-medium text-slate-400'>
+                  <span className='text-sm font-medium text-slate-400'>
                     litres
                   </span>
                 </p>
@@ -292,7 +282,7 @@ export default function RainwaterEstimator () {
               </div>
 
               {/* Formula */}
-              <div className='mt-5 rounded-2xl border border-sky-400/20 bg-sky-400/10 p-4'>
+              <div className='hidden md:block mt-5 rounded-2xl border border-sky-400/20 bg-sky-400/10 p-4'>
                 <p className='text-xs font-semibold uppercase tracking-wider text-sky-400'>
                   Calculation
                 </p>
@@ -308,7 +298,7 @@ export default function RainwaterEstimator () {
               RIGHT — INPUT PANEL
           ====================================================== */}
 
-          <div className='bg-slate-50 px-6 py-8'>
+          <div className='bg-slate-50 px-6 py-5'>
             <div className='mx-auto max-w-lg'>
               {/* Section heading */}
               <div className='mb-5'>
@@ -322,7 +312,7 @@ export default function RainwaterEstimator () {
               </div>
 
               {/* Rooftop Area Card */}
-              <div className='rounded-3xl border border-slate-200 bg-white p-5 shadow-sm'>
+              <div className='rounded-2xl border border-slate-200 bg-white p-5 shadow-sm'>
                 <NumberField
                   id='rwh-area'
                   label='Rooftop area'
@@ -417,7 +407,7 @@ export default function RainwaterEstimator () {
                   step={RAIN.step}
                   value={sliderRain}
                   onChange={e => rain.commit(+e.target.value)}
-                  className='mt-6 block w-full accent-sky-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500'
+                  className='mt-4 block w-full accent-sky-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500'
                 />
 
                 <div className='mt-2 flex justify-between text-xs text-slate-500'>

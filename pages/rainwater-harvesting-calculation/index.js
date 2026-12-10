@@ -13,12 +13,12 @@ export default function RainwaterHarvestingCalculation () {
     'rainwater harvesting calculator, rainwater harvesting calculation, rainwater harvesting company, Rainwater Harvesting System Services in India'
   const canonical =
     'https://www.inrainconstruction.com/rainwater-harvesting-calculation'
-  const ogUrl = 'https://www.inrainconstruction.com/rainwater-harvesting-calculation'
+  const ogUrl =
+    'https://www.inrainconstruction.com/rainwater-harvesting-calculation'
   const ogTitle = 'Rainwater Harvesting Calculation | InRain® Construction'
   const ogDescription =
     'Calculate the amount of rainwater you can harvest from your roof with our easy-to-use calculator. Enter your roof area and local rainfall to find out how much water you can save.'
-  const twittertitle =
-    'Rainwater Harvesting Calculation | InRain® Construction'
+  const twittertitle = 'Rainwater Harvesting Calculation | InRain® Construction'
   const twitterdescription =
     'Calculate the amount of rainwater you can harvest from your roof with our easy-to-use calculator. Enter your roof area and local rainfall to find out how much water you can save.'
 
@@ -75,9 +75,9 @@ export default function RainwaterHarvestingCalculation () {
         </section>
 
         {/* Article */}
-        <article className='mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14 lg:px-8'>
+        <article className='mx-auto max-w-6xl px-4 py-10'>
+          <RainwaterEstimator />
           <div className='rounded-2xl border border-slate-200 bg-white px-5 py-8 shadow-sm sm:px-8 md:px-10 lg:px-12'>
-            <RainwaterEstimator />
             {/* Executive Summary */}
             <div className='mb-12 rounded-xl border-l-4 border-cyan-600 bg-cyan-50 p-5 sm:p-6'>
               <p className='text-base leading-8 text-slate-700'>
@@ -741,20 +741,6 @@ export default function RainwaterHarvestingCalculation () {
               reliable supplement (or in some cases a primary source) of water
               for homes, schools, farms, and businesses.
             </Paragraph>
-
-            {/* Sources */}
-            <div className='mt-12 border-t border-slate-200 pt-8'>
-              <p className='text-sm leading-7 text-slate-600'>
-                <strong className='font-semibold text-slate-900'>
-                  Sources:
-                </strong>{' '}
-                Official manuals and academic studies were used to compile this
-                guidance. Key references include rainwater harvesting design
-                guides, engineering handbooks, and recent research. Where
-                appropriate, data and formulas have been drawn from these
-                sources and are cited in the text.
-              </p>
-            </div>
           </div>
         </article>
       </main>
