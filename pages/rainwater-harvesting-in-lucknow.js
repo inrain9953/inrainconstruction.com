@@ -9,7 +9,7 @@ import PopUp from "@/components/popup";
 const RainwaterLucknow = () => {
 
     const title =
-    "Rainwater Harvesting System in Lucknow | Rooftop Rainwater Harvesting System in Lucknow | InRain® Construction Pvt. Ltd.";
+    "Rainwater Harvesting System in Lucknow | InRain® Construction";
   const desc =
     "Are you finding Rainwater Harvesting System in Lucknow. We have the best quality Rainwater Harvesting System that helps you with harvesting rainwater. Don't we late to Rainwater Harvesting System Service Provider in Lucknow at the best price?";
   const keyword =
@@ -19,11 +19,11 @@ const RainwaterLucknow = () => {
   const ogUrl =
     "https://www.inrainconstruction.com/rainwater-harvesting-in-lucknow";
   const ogTitle =
-    "Rainwater Harvesting System in Lucknow | Rooftop Rainwater Harvesting System in Lucknow | InRain® Construction Pvt. Ltd.";
+    "Rainwater Harvesting System in Lucknow | InRain® Construction";
   const ogDescription =
     "Are you finding Rainwater Harvesting System in Lucknow. We have the best quality Rainwater Harvesting System that helps you with harvesting rainwater. Don't we late to Rainwater Harvesting System Service Provider in Lucknow at the best price?";
   const twittertitle =
-    "Rainwater Harvesting System in Lucknow | Rooftop Rainwater Harvesting System in Lucknow | InRain® Construction Pvt. Ltd.";
+    "Rainwater Harvesting System in Lucknow | InRain® Construction";
   const twitterdescription =
     "Are you searching for a Rainwater harvesting system? InRain Water Harvesting company that provides Rainwater harvesting system based on the technology adopted from Germany. Contact us today for a free consultation.";
 

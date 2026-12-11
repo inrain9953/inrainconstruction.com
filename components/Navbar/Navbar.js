@@ -95,10 +95,8 @@ export const Navbar = () => {
                 href='mailto:mail@inrainconstruction.com'
               >
                 mail@inrainconstruction.com
-              </a>{' '}
-              &nbsp;
-              {/* <a href='mailto:sales@inrainwaterharvesting.com'>sales@inrainwaterharvesting.com</a> */}
-              &nbsp; &nbsp; &nbsp;
+              </a>
+              <p className='mr-2 ml-2 text-sm'>|</p>
               <PhoneIcon className='mr-1' fontSize='small' />
               <a
                 onClick={Call}
@@ -106,14 +104,6 @@ export const Navbar = () => {
                 href='tel:+919910220794'
               >
                 +91-9910220794
-              </a>
-              <p className='mr-2 ml-2 text-sm'>|</p>
-              <a
-                onClick={Call}
-                className='hover:text-green-700 text-sm font-semibold'
-                href='tel:+919953070003'
-              >
-                +91-9953070003
               </a>
             </div>
           </div>
@@ -128,14 +118,6 @@ export const Navbar = () => {
                 href='tel:+919910220794'
               >
                 +91-9910220794
-              </a>{' '}
-              &nbsp;<p className='mr-1 ml-1 text-xs'>|</p>
-              <a
-                onClick={Call}
-                className='hover:text-green-700 text-xs font-semibold'
-                href='tel:+919953070003'
-              >
-                +91-9953070003
               </a>
             </div>
           </div>
